@@ -1,0 +1,20 @@
+{
+  "name": "env-guard",
+  "private": true,
+  "description": "A friendly secrets and environment checker that tells you not just what is wrong, but why it matters and what to do next.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.14"
+  }
+}

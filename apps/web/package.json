@@ -1,0 +1,11 @@
+{
+  "name": "@env-guard/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dashboard web app: scan history, finding status, health score.",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@env-guard/contracts": "workspace:*"
+  }
+}

@@ -6,7 +6,26 @@ what is in and out of v1, and the invariant every change must keep.
 ## Setup
 
 - Node: the version in `.nvmrc` (`nvm use`)
-- Docker with Compose and Buildx, for the image work
+- pnpm: the version pinned in `package.json` (`corepack enable` picks it up)
+
+```bash
+pnpm install
+pnpm build    # all workspaces, via Turborepo
+pnpm test
+```
+
+## Layout
+
+| Path | What lives there |
+|---|---|
+| `apps/web` | Dashboard web app |
+| `packages/contracts` | Shared schemas and types (`Finding`, upload payload) |
+| `packages/core` | Detection engine; no Node imports |
+| `packages/cli` | The `npx`-runnable scanner CLI |
+| `packages/db` | Database schema and migrations for the dashboard |
+| `packages/bench` | Benchmark harness and labelled corpus |
+| `packages/config` | Shared tooling config (TypeScript, lint) |
+| `docs/adr` | Architecture decision records |
 
 ## Ground rules
 
@@ -23,18 +42,6 @@ what is in and out of v1, and the invariant every change must keep.
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/):
   `feat:`, `fix:`, `docs:`, `build:`, `ci:`, `chore:`, with a scope where it
-  helps (`build(docker-lab): ...`).
+  helps (`feat(core): ...`, `fix(cli): ...`).
 - Keep each PR to one concern, and say how you tested it.
 - Work on a branch and open a PR against `main`.
-
-## `docker-lab/`
-
-`docker-lab/` is a learning sandbox for the Phase 1 Docker sprint, not product
-code. Nothing in it ships. To try it:
-
-```bash
-cd docker-lab
-docker build -t docker-lab:naive .
-docker run --rm -p 3000:3000 docker-lab:naive
-curl localhost:3000
-```
