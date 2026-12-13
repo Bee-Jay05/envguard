@@ -8,11 +8,15 @@ node_modules/
 
 # Logs
 npm-debug.log*
+pnpm-debug.log*
 *.log
 
-# Docker artifacts from exercises
-*.tar
-*.tar.gz
+# Build output and caches
+dist/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
 
 # OS / editor
 .DS_Store

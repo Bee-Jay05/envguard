@@ -1,0 +1,11 @@
+{
+  "name": "@env-guard/bench",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Benchmark harness and labelled corpus for precision, recall and scan time.",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@env-guard/core": "workspace:*"
+  }
+}

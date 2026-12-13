@@ -1,0 +1,12 @@
+{
+  "name": "@env-guard/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The npx-runnable scanner: working tree, staged files and git history.",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@env-guard/contracts": "workspace:*",
+    "@env-guard/core": "workspace:*"
+  }
+}
