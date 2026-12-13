@@ -1,0 +1,15 @@
+# Normalise line endings; shell scripts and Dockerfiles must stay LF to run in Linux containers.
+* text=auto eol=lf
+
+*.sh        text eol=lf
+Dockerfile  text eol=lf
+*.Dockerfile text eol=lf
+
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.ico  binary
+*.tar  binary
+*.gz   binary
+
+package-lock.json linguist-generated=true -diff
