@@ -1,0 +1,60 @@
+# Dependabot version updates: https://docs.github.com/code-security/dependabot/dependabot-version-updates
+version: 2
+
+updates:
+  # npm: package.json / package-lock.json. Add "/" when the product package lands at the root.
+  - package-ecosystem: "npm"
+    directory: "/docker-lab"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Africa/Lagos"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+      prefix-development: "deps-dev"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "npm"
+    groups:
+      # One PR for all minor/patch bumps; majors still come separately.
+      npm-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # GitHub Actions: workflows in .github/workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Africa/Lagos"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # Docker: base images in Dockerfiles (docker-lab: FROM node:22)
+  - package-ecosystem: "docker"
+    directory: "/docker-lab"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Africa/Lagos"
+    commit-message:
+      prefix: "docker"
+    labels:
+      - "dependencies"
+      - "docker"
+    ignore:
+      # Stay on the Node 22 line (matches .nvmrc); only take patch/minor tags.
+      - dependency-name: "node"
+        update-types:
+          - "version-update:semver-major"
