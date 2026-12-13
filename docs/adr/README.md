@@ -12,5 +12,7 @@ a change that reverses a decision costing more than a day to undo needs an ADR.
 
 ## Index
 
-| #   | Title | Status |
-| --- | ----- | ------ |
+| #                                            | Title                                          | Status   |
+| -------------------------------------------- | ---------------------------------------------- | -------- |
+| [0002](0002-contracts-separate-from-core.md) | Keep `contracts` separate from `core`          | Accepted |
+| [0006](0006-turborepo.md)                    | Use Turborepo to run tasks across the monorepo | Accepted |
