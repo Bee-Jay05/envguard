@@ -12,5 +12,5 @@ a change that reverses a decision costing more than a day to undo needs an ADR.
 
 ## Index
 
-| # | Title | Status |
-|---|---|---|
+| #   | Title | Status |
+| --- | ----- | ------ |

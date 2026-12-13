@@ -16,16 +16,16 @@ pnpm test
 
 ## Layout
 
-| Path | What lives there |
-|---|---|
-| `apps/web` | Dashboard web app |
+| Path                 | What lives there                                     |
+| -------------------- | ---------------------------------------------------- |
+| `apps/web`           | Dashboard web app                                    |
 | `packages/contracts` | Shared schemas and types (`Finding`, upload payload) |
-| `packages/core` | Detection engine; no Node imports |
-| `packages/cli` | The `npx`-runnable scanner CLI |
-| `packages/db` | Database schema and migrations for the dashboard |
-| `packages/bench` | Benchmark harness and labelled corpus |
-| `packages/config` | Shared tooling config (TypeScript, lint) |
-| `docs/adr` | Architecture decision records |
+| `packages/core`      | Detection engine; no Node imports                    |
+| `packages/cli`       | The `npx`-runnable scanner CLI                       |
+| `packages/db`        | Database schema and migrations for the dashboard     |
+| `packages/bench`     | Benchmark harness and labelled corpus                |
+| `packages/config`    | Shared tooling config (TypeScript, lint)             |
+| `docs/adr`           | Architecture decision records                        |
 
 ## Ground rules
 
