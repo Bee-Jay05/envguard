@@ -14,8 +14,8 @@ What we will do, stated plainly.
 ## Alternatives considered
 
 | Option | Why not |
-|---|---|
-|  |  |
+| ------ | ------- |
+|        |         |
 
 ## Consequences
 
