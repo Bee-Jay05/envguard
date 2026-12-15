@@ -6,9 +6,11 @@
   "license": "MIT",
   "type": "module",
   "files": [
-    "tsconfig.base.json"
+    "tsconfig.base.json",
+    "tsup.base.ts"
   ],
   "exports": {
-    "./tsconfig.base.json": "./tsconfig.base.json"
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./tsup": "./tsup.base.ts"
   }
 }
