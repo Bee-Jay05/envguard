@@ -27,6 +27,20 @@ pnpm test
 | `packages/config`    | Shared tooling config (TypeScript, lint)             |
 | `docs/adr`           | Architecture decision records                        |
 
+## Imports
+
+- **Between workspaces, import by package name**: `@env-guard/contracts`,
+  never a relative path into another workspace or a deep path such as
+  `@env-guard/contracts/src/...`. The workspace must be listed in your
+  `package.json` dependencies. `pnpm typecheck` rejects the other forms.
+- **The `@/*` alias is for `apps/web` only** (it maps to `apps/web/src`).
+  Libraries use relative imports inside their own `src`: `tsc` does not
+  rewrite aliases in the `.d.ts` files it emits, so an alias there would
+  break for every consumer.
+- **Libraries (`contracts`, `core`, `db`) build to ESM with declarations**
+  (`dist/index.js` and `dist/index.d.ts`). Run `pnpm build` once after
+  cloning so editors can resolve them.
+
 ## Ground rules
 
 - **Never commit a real secret**, not even in a test fixture. Use obviously
