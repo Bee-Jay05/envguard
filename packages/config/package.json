@@ -4,5 +4,11 @@
   "private": true,
   "description": "Shared tooling config (TypeScript, lint) for every workspace.",
   "license": "MIT",
-  "type": "module"
+  "type": "module",
+  "files": [
+    "tsconfig.base.json"
+  ],
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json"
+  }
 }

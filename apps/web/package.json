@@ -5,7 +5,16 @@
   "description": "Dashboard web app: scan history, finding status, health score.",
   "license": "MIT",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "@env-guard/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@env-guard/config": "workspace:*"
   }
 }

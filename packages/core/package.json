@@ -5,7 +5,16 @@
   "description": "Detection engine: pattern and entropy rules, redaction, fingerprints. Zero Node imports, so it also runs in the browser.",
   "license": "MIT",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "@env-guard/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@env-guard/config": "workspace:*"
   }
 }

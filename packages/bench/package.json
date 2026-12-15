@@ -5,7 +5,16 @@
   "description": "Benchmark harness and labelled corpus for precision, recall and scan time.",
   "license": "MIT",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "@env-guard/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@env-guard/config": "workspace:*"
   }
 }
