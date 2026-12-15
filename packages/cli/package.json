@@ -5,8 +5,17 @@
   "description": "The npx-runnable scanner: working tree, staged files and git history.",
   "license": "MIT",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "@env-guard/contracts": "workspace:*",
     "@env-guard/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@env-guard/config": "workspace:*"
   }
 }
