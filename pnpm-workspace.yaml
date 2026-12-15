@@ -1,3 +1,10 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# Dependencies allowed to run install scripts. pnpm fails a CI install on
+# any dependency not listed here.
+allowBuilds:
+  # tsup's esbuild gets its binary from the @esbuild/<platform> optional
+  # dependency, so its postinstall script is not needed.
+  esbuild: false
