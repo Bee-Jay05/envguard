@@ -28,6 +28,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Full history, so the commit-message check can read every commit
+          # in a pull request.
+          fetch-depth: 0
 
       # Version comes from "packageManager" in package.json.
       - name: Set up pnpm
@@ -43,6 +46,15 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      # Hooks can be skipped with --no-verify, so pull requests are checked
+      # here too. SHAs go through env, not straight into the script.
+      - name: Commit messages
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: pnpm exec commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+
       - name: Format check
         run: pnpm format:check
 
@@ -52,3 +64,13 @@ jobs:
       # Runs after build: typecheck depends on ^build in turbo.json.
       - name: Typecheck
         run: pnpm typecheck
+
+      # Checks package dependency boundaries, then runs ESLint in every
+      # workspace. Runs after build: lint depends on ^build in turbo.json.
+      - name: Lint
+        run: pnpm lint
+
+      # Vitest in every workspace, with V8 coverage. Runs after build: test
+      # depends on ^build in turbo.json.
+      - name: Test
+        run: pnpm test
