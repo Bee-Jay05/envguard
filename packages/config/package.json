@@ -6,11 +6,27 @@
   "license": "MIT",
   "type": "module",
   "files": [
+    "eslint.js",
+    "prettier.js",
     "tsconfig.base.json",
-    "tsup.base.ts"
+    "tsdown.base.ts"
   ],
   "exports": {
+    "./eslint": "./eslint.js",
+    "./prettier": "./prettier.js",
     "./tsconfig.base.json": "./tsconfig.base.json",
-    "./tsup": "./tsup.base.ts"
+    "./tsdown": "./tsdown.base.ts"
+  },
+  "scripts": {
+    "typecheck": "pnpm -w exec tsc --noEmit -p packages/config",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@typescript-eslint/parser": "^8.77.0",
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "prettier": "^3.0.0"
   }
 }

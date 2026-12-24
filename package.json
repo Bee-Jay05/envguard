@@ -14,12 +14,19 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "devDependencies": {
+    "@env-guard/config": "workspace:*",
+    "eslint": "^10.17.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "tsup": "^9.0.0",
+    "tsdown": "^0.23.11",
     "turbo": "^2.11.17",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,15 +1,14 @@
 name: CI
 
+# Every push, on every branch.
 on:
-  pull_request:
   push:
-    branches: [main]
 
 # Read-only token: this workflow never writes to the repo.
 permissions:
   contents: read
 
-# A new push to the same branch or PR cancels the run it replaces.
+# A new push to the same branch cancels the run it replaces.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -20,7 +19,7 @@ env:
 
 jobs:
   check:
-    name: Format, build, typecheck
+    name: Install, lint, typecheck, test, build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -46,9 +45,17 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
-      - name: Build
-        run: pnpm build
+      # Lint, typecheck and test depend on ^build in turbo.json, so Turborepo
+      # builds the libraries they import first. The Build step then reuses
+      # those builds from the cache and builds the rest.
+      - name: Lint
+        run: pnpm lint
 
-      # Runs after build: typecheck depends on ^build in turbo.json.
       - name: Typecheck
         run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
