@@ -7,5 +7,5 @@
     "sourceMap": false,
     "types": []
   },
-  "include": ["tsup.base.ts"]
+  "include": ["tsdown.base.ts", "tsdown.base.test.ts"]
 }

@@ -33,6 +33,10 @@ pnpm test
   never a relative path into another workspace or a deep path such as
   `@env-guard/contracts/src/...`. The workspace must be listed in your
   `package.json` dependencies. `pnpm typecheck` rejects the other forms.
+- **`core` cannot read files or use the network.** It runs in the browser
+  too, and the CLI does all I/O and passes contents in. `pnpm lint` rejects
+  imports such as `node:fs`, `node:http` or `axios` in `packages/core/src`,
+  and globals such as `fetch`. The list is in `eslint.config.mjs`.
 - **The `@/*` alias is for `apps/web` only** (it maps to `apps/web/src`).
   Libraries use relative imports inside their own `src`: `tsc` does not
   rewrite aliases in the `.d.ts` files it emits, so an alias there would
