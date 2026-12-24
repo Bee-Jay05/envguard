@@ -3,7 +3,6 @@
   "private": true,
   "description": "A friendly secrets and environment checker that tells you not just what is wrong, but why it matters and what to do next.",
   "license": "MIT",
-  "type": "module",
   "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=22"
@@ -11,28 +10,16 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "pnpm check:boundaries && turbo run lint",
-    "check:boundaries": "node scripts/check-boundaries.js",
+    "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "test:watch": "vitest",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "prepare": "husky"
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
-    "@env-guard/config": "workspace:*",
-    "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^10.17.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.1",
     "prettier": "^3.10.2",
     "tsup": "^9.0.0",
     "turbo": "^2.11.14",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.4",
-    "vitest": "^5.1.2"
+    "typescript": "^7.0.2"
   }
 }

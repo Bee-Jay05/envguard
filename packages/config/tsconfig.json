@@ -5,9 +5,7 @@
     "declaration": false,
     "declarationMap": false,
     "sourceMap": false,
-    "allowJs": true,
-    "checkJs": true,
     "types": []
   },
-  "include": ["*.ts", "*.js"]
+  "include": ["tsup.base.ts"]
 }

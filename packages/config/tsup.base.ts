@@ -6,8 +6,7 @@ import type { Options } from "tsup";
  *
  * tsup's own `dts` option needs the TypeScript compiler API, which
  * TypeScript 7 does not ship. So tsup bundles the JavaScript and `tsc`
- * writes the declarations after each build (watch mode included), from
- * tsconfig.build.json so test files stay out of `dist`.
+ * writes the declarations after each build (watch mode included).
  */
 export const libraryPreset = {
   entry: ["src/index.ts"],
@@ -18,5 +17,5 @@ export const libraryPreset = {
   splitting: false,
   treeshake: true,
   dts: false,
-  onSuccess: "tsc --emitDeclarationOnly -p tsconfig.build.json",
+  onSuccess: "tsc --emitDeclarationOnly",
 } satisfies Options;

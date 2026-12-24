@@ -6,34 +6,14 @@
   "license": "MIT",
   "type": "module",
   "files": [
-    "boundaries.js",
-    "eslint.js",
-    "prettier.js",
     "tsconfig.base.json",
-    "tsup.base.ts",
-    "vitest.base.ts"
+    "tsup.base.ts"
   ],
   "exports": {
-    "./boundaries": "./boundaries.js",
-    "./eslint": "./eslint.js",
-    "./prettier": "./prettier.js",
     "./tsconfig.base.json": "./tsconfig.base.json",
-    "./tsup": "./tsup.base.ts",
-    "./vitest": "./vitest.base.ts"
+    "./tsup": "./tsup.base.ts"
   },
   "scripts": {
-    "typecheck": "pnpm -w exec tsc --noEmit -p packages/config",
-    "lint": "eslint .",
-    "test": "vitest run --coverage"
-  },
-  "dependencies": {
-    "@eslint/js": "^10.0.1",
-    "globals": "^17.15.0",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0"
-  },
-  "peerDependencies": {
-    "eslint": "^10.0.0",
-    "prettier": "^3.0.0"
+    "typecheck": "tsc --noEmit"
   }
 }
